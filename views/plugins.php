@@ -1,44 +1,17 @@
 <?php
-$legacy_categories = [
-    'ozon-delivery' => 'Доставка',
-    'cdek-delivery-ux' => 'Доставка',
-    'custom-checkout' => 'Checkout',
-    'dadata-woocommerce' => 'Интеграции',
-    'abandoned-carts-pv' => 'Корзина',
-];
-$plugins = [];
+$platforms = psv3_plugin_platforms();
+$platform = isset($_GET['platform']) && is_string($_GET['platform']) ? sanitize_key(wp_unslash($_GET['platform'])) : '';
+$platform = isset($platforms[$platform]) ? $platform : '';
+$catalog_url = psv3_plugin_catalog_url($platform);
+$plugins = psv3_catalog_plugins();
+if ($platform !== '') {
+    $plugins = array_filter($plugins, static fn ($plugin) => in_array($platform, $plugin['platforms'], true));
+}
 $categories = [];
-foreach (get_posts([
-    'post_type' => 'wp-plugins',
-    'post_status' => 'publish',
-    'has_password' => false,
-    'numberposts' => -1,
-]) as $record) {
-    $title = trim(wp_strip_all_tags($record->post_title));
-    $url = get_permalink($record);
-    if ($title === '' || !esc_url($url)) {
-        continue;
-    }
-
-    $terms = get_the_terms($record, 'psv3_plugin_category');
-    $labels = is_array($terms) ? wp_list_pluck($terms, 'name') : [];
-    if (!$labels && isset($legacy_categories[$record->post_name])) {
-        $labels = [$legacy_categories[$record->post_name]];
-    }
-    foreach ($labels as $label) {
+foreach ($plugins as $plugin) {
+    foreach ($plugin['categories'] as $label) {
         $categories[$label] = $label;
     }
-    $summary = trim(wp_strip_all_tags($record->post_excerpt));
-    if ($summary === '') {
-        $summary = wp_trim_words(wp_strip_all_tags(strip_shortcodes(excerpt_remove_blocks($record->post_content))), 28);
-    }
-    $plugins[] = [
-        'id' => $record->ID,
-        'title' => $title,
-        'url' => $url,
-        'summary' => $summary,
-        'categories' => $labels,
-    ];
 }
 $requested = isset($_GET['filter']) && is_string($_GET['filter']) ? sanitize_text_field(wp_unslash($_GET['filter'])) : '';
 $selected = $categories[$requested] ?? '';
@@ -48,14 +21,12 @@ $show_comparison = count(array_intersect_key($comparable, $visible)) > 1;
 ?>
 <article class="scene n-268-86 plugin-catalog">
 <header id="n-268-88" class="layer n-268-88 section site-header" ><a id="n-268-89" class="layer n-268-89 text site-brand" href="<?php echo esc_url(psv3_url('home')); ?>"><?php get_template_part('views/site-logo'); ?></a>
-<button id="n-268-90" class="layer n-268-90 text" data-open="mega" type="button">Плагины</button>
+<button id="n-268-90" class="layer n-268-90 text" data-open="mega" aria-haspopup="dialog" aria-controls="overlay-mega" aria-expanded="false" type="button">Плагины</button>
 <a id="n-268-91" class="layer n-268-91 text" href="<?php echo esc_url(psv3_url('services')); ?>">Услуги</a>
 <a id="n-268-92" class="layer n-268-92 text" href="<?php echo esc_url(psv3_url('home')); ?>#n-240-134">Мини-кейсы</a>
 <a id="n-268-93" class="layer n-268-93 text" href="<?php echo esc_url(psv3_url('purchase-terms')); ?>">Документация</a>
 <button id="n-268-94" class="layer n-268-94" data-open="profile-menu" type="button"><span id="n-268-95" class="layer n-268-95 text" >Вход в ЛК</span>
 </button>
-<div id="n-268-96" class="layer n-268-96" ><div id="n-268-97" class="layer n-268-97 image-layer" ><img src="<?php echo esc_url(get_theme_file_uri('/assets/media/268_97.png')); ?>" alt="" style="object-fit:fill"></div>
-</div>
 <a id="n-275-265" class="layer n-275-265 text" href="<?php echo esc_url(psv3_url('blog')); ?>">Блог</a>
 <a id="n-277-173" class="layer n-277-173 text" href="<?php echo esc_url(psv3_url('contacts')); ?>">Контакты</a>
 <?php get_template_part('views/mobile-nav-toggle'); ?>
@@ -78,12 +49,15 @@ $show_comparison = count(array_intersect_key($comparable, $visible)) > 1;
         <?php endif; ?>
     </header>
     <section id="catalog-plugins" aria-labelledby="catalog-title">
-        <h2 id="catalog-title">Все решения</h2>
+        <h2 id="catalog-title"><?php echo esc_html($platforms[$platform] ?? 'Все решения'); ?></h2>
+        <?php if ($platform !== '') : ?>
+            <p><a href="<?php echo esc_url(psv3_plugin_catalog_url()); ?>">Все платформы ↗</a></p>
+        <?php endif; ?>
         <?php if ($categories) : ?>
             <nav class="plugin-catalog-filters" data-catalog-filters aria-label="Категории плагинов">
-                <a data-catalog-filter="" href="<?php echo esc_url(psv3_url('plugins') . '#catalog-plugins'); ?>" <?php if ($selected === '') : ?>aria-current="true"<?php endif; ?>>Все</a>
+                <a data-catalog-filter="" href="<?php echo esc_url($catalog_url . '#catalog-plugins'); ?>" <?php if ($selected === '') : ?>aria-current="true"<?php endif; ?>>Все</a>
                 <?php foreach ($categories as $category) : ?>
-                    <a data-catalog-filter="<?php echo esc_attr($category); ?>" href="<?php echo esc_url(add_query_arg('filter', rawurlencode($category), psv3_url('plugins')) . '#catalog-plugins'); ?>" <?php if ($selected === $category) : ?>aria-current="true"<?php endif; ?>><?php echo esc_html($category); ?></a>
+                    <a data-catalog-filter="<?php echo esc_attr($category); ?>" href="<?php echo esc_url(add_query_arg('filter', rawurlencode($category), $catalog_url) . '#catalog-plugins'); ?>" <?php if ($selected === $category) : ?>aria-current="true"<?php endif; ?>><?php echo esc_html($category); ?></a>
                 <?php endforeach; ?>
             </nav>
         <?php endif; ?>

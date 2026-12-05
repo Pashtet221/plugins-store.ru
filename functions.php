@@ -18,9 +18,9 @@ add_action('after_setup_theme', static function () {
     add_theme_support('automatic-feed-links');
 });
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('psv3-layout', get_theme_file_uri('/assets/theme.css'), [], '1.0.18');
+    wp_enqueue_style('psv3-layout', get_theme_file_uri('/assets/theme.css'), [], '1.0.19');
     wp_enqueue_style('psv3-geometry', get_theme_file_uri('/assets/geometry.css'), ['psv3-layout'], '1.0.12');
-    wp_enqueue_script('psv3-ui', get_theme_file_uri('/assets/theme.js'), [], '1.0.13', true);
+    wp_enqueue_script('psv3-ui', get_theme_file_uri('/assets/theme.js'), [], '1.0.14', true);
 });
 add_action('customize_register', static function ($customizer) {
     $customizer->add_section('psv3_contacts', ['title' => 'Plugins-store']);
@@ -236,11 +236,81 @@ add_action('init', static function () {
         'rewrite' => false,
     ]);
 
+    register_taxonomy('psv3_plugin_platform', 'wp-plugins', [
+        'labels' => ['name' => 'Платформы плагинов', 'singular_name' => 'Платформа плагина'],
+        'hierarchical' => true,
+        'public' => false,
+        'show_ui' => true,
+        'show_in_rest' => true,
+        'show_admin_column' => true,
+        'rewrite' => false,
+    ]);
+
     register_post_type('psv3_ticket', [
         'label' => 'Обращения Plugins-store', 'public' => false, 'show_ui' => true,
         'supports' => ['title', 'editor', 'author', 'custom-fields'],
     ]);
 });
+function psv3_plugin_platforms(): array {
+    return ['woocommerce' => 'WooCommerce', 'wordpress' => 'WordPress', 'bitrix' => '1С-Битрикс'];
+}
+
+function psv3_plugin_catalog_url(string $platform = ''): string {
+    $url = psv3_url('plugins');
+    return $platform === '' ? $url : add_query_arg('platform', $platform, $url);
+}
+
+function psv3_catalog_plugins(): array {
+    $legacy_categories = [
+        'ozon-delivery' => 'Доставка',
+        'cdek-delivery-ux' => 'Доставка',
+        'custom-checkout' => 'Checkout',
+        'dadata-woocommerce' => 'Интеграции',
+        'abandoned-carts-pv' => 'Корзина',
+    ];
+    static $plugins = null;
+    if ($plugins !== null) {
+        return $plugins;
+    }
+    $plugins = [];
+    foreach (get_posts([
+        'post_type' => 'wp-plugins',
+        'post_status' => 'publish',
+        'has_password' => false,
+        'numberposts' => -1,
+    ]) as $record) {
+        $title = trim(wp_strip_all_tags($record->post_title));
+        $url = get_permalink($record);
+        if ($title === '' || !esc_url($url)) {
+            continue;
+        }
+
+        $terms = get_the_terms($record, 'psv3_plugin_category');
+        $labels = is_array($terms) ? wp_list_pluck($terms, 'name') : [];
+        if (!$labels && isset($legacy_categories[$record->post_name])) {
+            $labels = [$legacy_categories[$record->post_name]];
+        }
+        $terms = get_the_terms($record, 'psv3_plugin_platform');
+        $platforms = is_array($terms) ? wp_list_pluck($terms, 'slug') : [];
+        if (!$platforms && isset($legacy_categories[$record->post_name])) {
+            $platforms = [$record->post_name === 'abandoned-carts-pv' ? 'bitrix' : 'woocommerce'];
+        }
+        $summary = trim(wp_strip_all_tags($record->post_excerpt));
+        if ($summary === '') {
+            $summary = wp_trim_words(wp_strip_all_tags(strip_shortcodes(excerpt_remove_blocks($record->post_content))), 28);
+        }
+        $plugins[] = [
+            'id' => $record->ID,
+            'title' => $title,
+            'url' => $url,
+            'summary' => $summary,
+            'categories' => $labels,
+            'platforms' => $platforms,
+        ];
+    }
+    return $plugins;
+}
+
 function psv3_account_data(string $field): string {
     static $data = null;
     if ($data === null) {
