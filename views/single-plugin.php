@@ -36,7 +36,7 @@
                         <p>Пришлите ссылку на магазин. Уточним совместимость, стоимость и способ подключения.</p>
                         <a class="plain-action" href="<?php echo esc_url(psv3_telegram()); ?>">Написать в Telegram ↗</a>
                     </div>
-                    <?php get_template_part('views/plugin-request-form', null, ['plugin_id' => get_the_ID()]); ?>
+                    <?php get_template_part('views/request-form', null, ['plugin_id' => get_the_ID()]); ?>
                 </section>
             <?php endif; ?>
         </article>

@@ -722,23 +722,19 @@ html {
 .plugin-request { display: grid; gap: var(--post-gap); padding: var(--post-padding); border-radius: 28px; background: #73e28f; }
 .plugin-request h2 { margin: 0; font-size: clamp(26px, 3vw, 39px); }
 .plugin-request .plain-action { display: inline-block; text-decoration: none; }
-.plugin-request .native-form {
-    position: relative;
-    inset: auto;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-    width: auto;
-    height: auto;
-    padding: var(--post-padding);
-}
-.plugin-request .native-form > .layer { position: relative; inset: auto; width: auto; height: auto; margin: 0; padding: 0; white-space: normal; }
-.plugin-request .field { min-height: 48px; }
-.plugin-request .field textarea { min-height: 96px; }
-.plugin-request .native-form button { justify-self: start; min-height: 44px; padding: 10px 14px; }
-.plugin-request .native-form button .text { position: static; width: auto; height: auto; white-space: normal; }
 @media (width >= 900px) {
     .plugin-hero-with-cover, .plugin-request { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+}
+@media (width > 1280px) {
+    .plugin-request { grid-template-columns: minmax(0, 1fr) 641px; }
+    .plugin-request > .native-form {
+        position: relative;
+        inset: auto;
+    }
+    #n-251-86 { --request-height-increase: 211px; height: calc(3107px + var(--request-height-increase)); }
+    #n-251-86 > #n-251-157 { height: calc(424px + var(--request-height-increase)); }
+    #n-251-86 > #n-251-178 { top: calc(2603px + var(--request-height-increase)); }
+    #n-251-86 > #n-251-195 { top: calc(2840px + var(--request-height-increase)); }
 }
 
 .scene-host > .scene.plugin-catalog {

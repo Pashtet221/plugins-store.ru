@@ -79,7 +79,10 @@
 <span id="n-251-159" class="layer n-251-159 text" >Пришлите ссылку на магазин. Уточним совместимость, стоимость и способ подключения.</span>
 <div id="n-251-160" class="layer n-251-160" ><a id="n-251-161" class="layer n-251-161 text" href="<?php echo esc_url(psv3_telegram()); ?>">Написать в Telegram ↗</a>
 </div>
-<?php get_template_part('views/plugin-request-form'); ?>
+<?php
+$ozon_plugin = get_page_by_path('ozon-delivery', OBJECT, 'wp-plugins');
+get_template_part('views/request-form', null, ['plugin_id' => $ozon_plugin ? $ozon_plugin->ID : 0]);
+?>
 </div>
 <div id="n-251-178" class="layer n-251-178 section" ><span id="n-251-179" class="layer n-251-179 text" >Другие плагины WooCommerce</span>
 <div id="n-251-180" class="layer n-251-180" ><div id="n-251-181" class="layer n-251-181 image-layer" ><img src="<?php echo esc_url(get_theme_file_uri('/assets/media/f95100bc992ec731a37ba64c86b2a8b65a120d26.jpeg')); ?>" alt="" style="object-fit:cover"></div>
