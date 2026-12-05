@@ -1,4 +1,4 @@
-<article id="n-240-63" class="scene n-240-63" ><div id="n-243-2" class="layer n-243-2 section backdrop-layer ornament" ></div>
+<article id="n-240-63" class="scene n-240-63 home-scene" ><div id="n-243-2" class="layer n-243-2 section backdrop-layer ornament" ></div>
 <header id="n-240-64" class="layer n-240-64 section site-header" ><a id="n-240-65" class="layer n-240-65 text site-brand" href="<?php echo esc_url(psv3_url('home')); ?>"><?php get_template_part('views/site-logo'); ?></a>
 <button id="n-240-66" class="layer n-240-66 text" data-open="mega" aria-haspopup="dialog" aria-controls="overlay-mega" aria-expanded="false" type="button">Плагины</button>
 <a id="n-240-67" class="layer n-240-67 text" href="<?php echo esc_url(psv3_url('services')); ?>">Услуги</a>
@@ -41,55 +41,55 @@
     </div>
     <button class="brand-motion-toggle" type="button" aria-label="Пауза прокрутки логотипов" aria-pressed="false" aria-controls="home-brand-track"></button>
 </div>
-<div id="n-240-91" class="layer n-240-91 section home-catalog" ><span id="n-240-92" class="layer n-240-92 text" >Готовые плагины</span>
-<span id="n-240-93" class="layer n-240-93 text" >Выберите решение для своего магазина</span>
-<nav class="home-catalog-tabs" aria-label="Разделы каталога">
-<a id="n-240-94" class="layer n-240-94" href="<?php echo esc_url(psv3_url('plugins')); ?>"><span id="n-240-95" class="layer n-240-95 text" >Весь каталог ↗</span>
-</a>
-<div id="n-240-96" class="layer n-240-96 home-catalog-category" ><span id="n-240-97" class="layer n-240-97 text" >Все</span>
-</div>
-<a id="n-240-98" class="layer n-240-98 home-catalog-category" href="<?php echo esc_url(psv3_url('plugins')); ?>"><span id="n-240-99" class="layer n-240-99 text">WooCommerce</span>
-</a>
-<a id="n-240-100" class="layer n-240-100 home-catalog-category" href="<?php echo esc_url(psv3_url('plugins')); ?>"><span id="n-240-101" class="layer n-240-101 text">WordPress</span>
-</a>
-<a id="n-240-102" class="layer n-240-102 home-catalog-category" href="<?php echo esc_url(psv3_url('plugins')); ?>"><span id="n-240-103" class="layer n-240-103 text">1С-Битрикс</span>
-</a>
-</nav>
-<div class="home-catalog-cards" id="home-catalog-cards" role="group" aria-label="Готовые плагины">
-<div id="n-240-210" class="layer n-240-210 home-catalog-card" ><div id="n-240-104" class="layer n-240-104 image-layer home-card-cover" ><img src="<?php echo esc_url(get_theme_file_uri('/assets/media/f6941378c9ca41863718c1fff81c3f288e96fa4c.jpeg')); ?>" alt="" style="object-fit:cover"></div>
-<span id="n-I240-210-240-206" class="layer n-I240-210-240-206 text" >Подсказки адресов</span>
-<span id="n-I240-210-240-207" class="layer n-I240-210-240-207 text" >DaData WooCommerce</span>
-<span id="n-I240-210-240-208" class="layer n-I240-210-240-208 text" >Помогает покупателям быстрее заполнить адрес доставки.</span>
-<a id="n-I240-210-240-209" class="layer n-I240-210-240-209 text" href="<?php echo esc_url(psv3_url('plugins')); ?>">О плагине ↗</a>
-<span id="n-I240-210-248-154" class="layer n-I240-210-248-154 text" >Условия покупки ↗</span>
-</div>
-<div id="n-240-215" class="layer n-240-215 home-catalog-card" ><div id="n-240-105" class="layer n-240-105 image-layer home-card-cover" ><img src="<?php echo esc_url(get_theme_file_uri('/assets/media/c4133820d2ae59bca709a43333a693be8225523e.jpeg')); ?>" alt="" style="object-fit:cover"></div>
-<span id="n-I240-215-240-206" class="layer n-I240-215-240-206 text" >Оформление заказа</span>
-<span id="n-I240-215-240-207" class="layer n-I240-215-240-207 text" >Кастомный Checkout</span>
-<span id="n-I240-215-240-208" class="layer n-I240-215-240-208 text" >Настройка полей и сценария оформления заказа.</span>
-<a id="n-I240-215-240-209" class="layer n-I240-215-240-209 text" href="<?php echo esc_url(psv3_url('plugins')); ?>">О плагине ↗</a>
-<span id="n-I240-215-248-154" class="layer n-I240-215-248-154 text" >Условия покупки ↗</span>
-</div>
-<div id="n-240-220" class="layer n-240-220 home-catalog-card" ><div id="n-240-106" class="layer n-240-106 image-layer home-card-cover" ><img src="<?php echo esc_url(get_theme_file_uri('/assets/media/f95100bc992ec731a37ba64c86b2a8b65a120d26.jpeg')); ?>" alt="" style="object-fit:cover"></div>
-<span id="n-I240-220-240-206" class="layer n-I240-220-240-206 text" >Доставка и ПВЗ</span>
-<span id="n-I240-220-240-207" class="layer n-I240-220-240-207 text" >CDEK Delivery UX</span>
-<span id="n-I240-220-240-208" class="layer n-I240-220-240-208 text" >Выбор пункта выдачи при оформлении заказа.</span>
-<a id="n-I240-220-240-209" class="layer n-I240-220-240-209 text" href="<?php echo esc_url(psv3_url('plugins')); ?>">О плагине ↗</a>
-<span id="n-I240-220-248-154" class="layer n-I240-220-248-154 text" >Условия покупки ↗</span>
-</div>
-<div id="n-240-225" class="layer n-240-225 home-catalog-card" ><div id="n-240-107" class="layer n-240-107 image-layer home-card-cover" ><img src="<?php echo esc_url(get_theme_file_uri('/assets/media/85d54aef0a971987b911034e86be4a1c1d069ccc.jpeg')); ?>" alt="" style="object-fit:cover"></div>
-<span id="n-I240-225-240-206" class="layer n-I240-225-240-206 text" >Модуль для 1С-Битрикс</span>
-<span id="n-I240-225-240-207" class="layer n-I240-225-240-207 text" >Брошенные корзины (PV)</span>
-<span id="n-I240-225-240-208" class="layer n-I240-225-240-208 text" >Отслеживание корзин, в которых заказ не оформили.</span>
-<a id="n-I240-225-240-209" class="layer n-I240-225-240-209 text" href="<?php echo esc_url(psv3_url('plugins')); ?>">О плагине ↗</a>
-<span id="n-I240-225-248-154" class="layer n-I240-225-248-154 text" >Условия покупки ↗</span>
-</div>
-</div>
-<div class="catalog-slide-controls" aria-label="Листать готовые плагины">
-    <button type="button" data-slide="-1" aria-label="Предыдущий плагин" aria-controls="home-catalog-cards">←</button>
-    <button type="button" data-slide="1" aria-label="Следующий плагин" aria-controls="home-catalog-cards">→</button>
-</div>
-</div>
+<?php $home_plugins = psv3_catalog_plugins(); ?>
+<section id="n-240-91" class="layer section home-catalog" aria-labelledby="home-catalog-title">
+    <div class="home-catalog-heading">
+        <div>
+            <h2 id="home-catalog-title">Готовые плагины</h2>
+            <p>Выберите решение для своего магазина</p>
+        </div>
+        <a class="home-catalog-link" href="<?php echo esc_url(psv3_plugin_catalog_url()); ?>">Весь каталог ↗</a>
+    </div>
+
+    <?php if ($home_plugins) : ?>
+        <nav class="home-catalog-tabs" aria-label="Платформы плагинов">
+            <a data-home-platform="" aria-current="true" href="<?php echo esc_url(psv3_plugin_catalog_url()); ?>">Все</a>
+            <?php foreach (psv3_plugin_platforms() as $platform => $label) : ?>
+                <a data-home-platform="<?php echo esc_attr($platform); ?>" href="<?php echo esc_url(psv3_plugin_catalog_url($platform)); ?>"><?php echo esc_html($label); ?></a>
+            <?php endforeach; ?>
+        </nav>
+
+        <div class="home-catalog-cards" id="home-catalog-cards" role="group" aria-labelledby="home-catalog-title">
+            <?php foreach ($home_plugins as $plugin) : ?>
+                <article class="home-catalog-card" data-home-platforms="<?php echo esc_attr(implode(' ', $plugin['platforms'])); ?>">
+                    <?php echo get_the_post_thumbnail($plugin['id'], 'medium_large', ['class' => 'home-catalog-cover', 'loading' => 'lazy']); ?>
+                    <div class="home-catalog-card-body">
+                        <?php if ($plugin['categories']) : ?>
+                            <p class="home-catalog-card-category"><?php echo esc_html(implode(' · ', $plugin['categories'])); ?></p>
+                        <?php endif; ?>
+                        <h3><?php echo esc_html($plugin['title']); ?></h3>
+                        <?php if ($plugin['summary'] !== '') : ?>
+                            <p class="home-catalog-card-summary"><?php echo esc_html($plugin['summary']); ?></p>
+                        <?php endif; ?>
+                        <div class="home-catalog-card-actions">
+                            <a href="<?php echo esc_url($plugin['url']); ?>">О плагине <span aria-hidden="true">↗</span></a>
+                            <a href="<?php echo esc_url(psv3_url('purchase-terms')); ?>">Условия покупки</a>
+                        </div>
+                    </div>
+                </article>
+            <?php endforeach; ?>
+        </div>
+        <div class="catalog-slide-controls" aria-label="Листать готовые плагины" hidden>
+            <button type="button" data-slide="-1" aria-label="Предыдущий плагин" aria-controls="home-catalog-cards">←</button>
+            <button type="button" data-slide="1" aria-label="Следующий плагин" aria-controls="home-catalog-cards">→</button>
+        </div>
+    <?php endif; ?>
+
+    <p class="home-catalog-empty" role="status" <?php if ($home_plugins) : ?>hidden<?php endif; ?>>
+        Готовых плагинов пока нет.
+        <a href="<?php echo esc_url(psv3_url('services') . '#n-270-156'); ?>">Обсудить разработку ↗</a>
+    </p>
+</section>
 <div id="n-248-82" class="layer n-248-82 section purchase-conditions" ><span id="n-248-83" class="layer n-248-83 text" >Условия покупки</span>
 <a id="n-248-84" class="layer n-248-84 text" href="<?php echo esc_url(psv3_url('purchase-terms')); ?>">Все условия ↗</a>
 <div id="n-248-85" class="layer n-248-85 purchase-condition" ><span id="n-248-86" class="layer n-248-86 text" >Гарантия и проверка</span>

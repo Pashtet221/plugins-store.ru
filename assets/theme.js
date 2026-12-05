@@ -109,14 +109,35 @@
 
     const slides = document.getElementById('home-catalog-cards');
     if (slides) {
-        const previous = document.querySelector('[data-slide="-1"]');
-        const next = document.querySelector('[data-slide="1"]');
+        const catalog = slides.closest('.home-catalog');
+        const tabs = [...catalog.querySelectorAll('[data-home-platform]')];
+        const cards = [...slides.children];
+        const empty = catalog.querySelector('.home-catalog-empty');
+        const controls = catalog.querySelector('.catalog-slide-controls');
+        const [previous, next] = controls.querySelectorAll('[data-slide]');
         const updateControls = () => {
+            controls.hidden = slides.scrollWidth - slides.clientWidth <= 1;
             previous.disabled = slides.scrollLeft <= 1;
             next.disabled = slides.scrollLeft + slides.clientWidth >= slides.scrollWidth - 1;
         };
+        tabs.forEach((tab) => tab.addEventListener('click', (event) => {
+            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+            event.preventDefault();
+            tabs.forEach((item) => item.removeAttribute('aria-current'));
+            tab.setAttribute('aria-current', 'true');
+            const platform = tab.dataset.homePlatform;
+            cards.forEach((card) => {
+                card.hidden = platform !== '' && !card.dataset.homePlatforms.split(' ').includes(platform);
+            });
+            empty.hidden = cards.some((card) => !card.hidden);
+            slides.hidden = !empty.hidden;
+            slides.scrollLeft = 0;
+            updateControls();
+        }));
         [previous, next].forEach((button) => button.addEventListener('click', () => {
-            const [first, second] = slides.children;
+            const [first, second] = cards.filter((card) => !card.hidden);
+            if (!second) return;
             const step = second.offsetLeft - first.offsetLeft;
             const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
             slides.scrollBy({ left: Number(button.dataset.slide) * step, behavior });
