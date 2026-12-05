@@ -18,7 +18,7 @@ add_action('after_setup_theme', static function () {
     add_theme_support('automatic-feed-links');
 });
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('psv3-layout', get_theme_file_uri('/assets/theme.css'), [], '1.0.12');
+    wp_enqueue_style('psv3-layout', get_theme_file_uri('/assets/theme.css'), [], '1.0.13');
     wp_enqueue_style('psv3-geometry', get_theme_file_uri('/assets/geometry.css'), ['psv3-layout'], '1.0.12');
     wp_enqueue_script('psv3-ui', get_theme_file_uri('/assets/theme.js'), [], '1.0.12', true);
 });
