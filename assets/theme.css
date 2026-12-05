@@ -343,6 +343,9 @@ button.layer.text { background: transparent; }
 
 @media (width <= 767px) {
     .scene-host > .scene { padding-block-start: 0; }
+    .scene .site-header, .mobile-fallback-header {
+        box-shadow: 0 4px 12px rgb(25 29 32 / 16%);
+    }
     .scene .site-header { justify-content: space-between; flex-wrap: nowrap; }
     .scene .site-header > .layer:not(:first-child) { display: none; }
     .scene .site-header > a:first-child { margin: 0; overflow-wrap: normal; }
@@ -371,7 +374,6 @@ button.layer.text { background: transparent; }
         border-radius: 12px;
         background: #f1f4f7;
         color: #191d20;
-        box-shadow: 0 2px 6px rgb(25 29 32 / 22%);
         cursor: pointer;
     }
     .mobile-nav-toggle span {
