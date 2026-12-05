@@ -49,6 +49,18 @@ function psv3_url(string $slug): string {
     return $page && $page->post_status === 'publish' ? get_permalink($page) : add_query_arg('psv3', $slug, home_url('/'));
 }
 
+function psv3_service_url(string $slug): string {
+    $service = get_page_by_path($slug, OBJECT, ['psv3_service']);
+    if ($service && $service->post_status === 'publish' && $service->post_password === '') {
+        $url = get_permalink($service);
+        if ($url) {
+            return $url;
+        }
+    }
+
+    return psv3_url('services') . '#n-270-156';
+}
+
 function psv3_view(): string {
     $query = isset($_GET['psv3']) && is_string($_GET['psv3']) ? sanitize_key(wp_unslash($_GET['psv3'])) : '';
     if ($query && isset(psv3_pages()[$query])) {
@@ -246,11 +258,40 @@ add_action('init', static function () {
         'rewrite' => false,
     ]);
 
+    register_post_type('psv3_service', [
+        'labels' => [
+            'name' => 'Услуги',
+            'singular_name' => 'Услуга',
+            'all_items' => 'Все услуги',
+            'add_new' => 'Добавить услугу',
+            'add_new_item' => 'Добавить услугу',
+            'edit_item' => 'Редактировать услугу',
+            'view_item' => 'Посмотреть услугу',
+            'search_items' => 'Найти услугу',
+            'not_found' => 'Услуги не найдены',
+        ],
+        'public' => true,
+        'show_in_rest' => true,
+        'rest_base' => 'services',
+        'menu_icon' => 'dashicons-hammer',
+        'has_archive' => false,
+        'rewrite' => ['slug' => 'services', 'with_front' => false],
+        'supports' => ['title', 'editor', 'excerpt', 'thumbnail', 'revisions'],
+    ]);
+
     register_post_type('psv3_ticket', [
         'label' => 'Обращения Plugins-store', 'public' => false, 'show_ui' => true,
         'supports' => ['title', 'editor', 'author', 'custom-fields'],
     ]);
 });
+// Register the service permalink rules once on existing theme installations.
+add_action('wp_loaded', static function () {
+    if (!get_option('psv3_service_rewrite_ready') && get_option('permalink_structure')) {
+        flush_rewrite_rules(false);
+        update_option('psv3_service_rewrite_ready', '1');
+    }
+});
+
 function psv3_plugin_platforms(): array {
     return ['woocommerce' => 'WooCommerce', 'wordpress' => 'WordPress', 'bitrix' => '1С-Битрикс'];
 }
