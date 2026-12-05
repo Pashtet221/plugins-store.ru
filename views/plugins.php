@@ -125,7 +125,7 @@ $comparable = array_filter($visible, static fn ($plugin) => $plugin['summary'] !
     <section class="plugin-catalog-request">
         <h2>Не нашли подходящий плагин?</h2>
         <p>Расскажите, что нужно магазину. Подберём решение или обсудим разработку.</p>
-        <?php get_template_part('views/contact-form'); ?>
+        <a href="<?php echo esc_url(psv3_url('services') . '#n-270-156'); ?>">Описать задачу ↗</a>
     </section>
 </div>
 <footer id="n-268-196" class="layer n-268-196 section site-footer" ><div id="n-268-197" class="layer n-268-197" ><div id="n-268-198" class="layer n-268-198" ><a id="n-268-199" class="layer n-268-199 text" href="<?php echo esc_url(psv3_url('home')); ?>">plugins.store</a>

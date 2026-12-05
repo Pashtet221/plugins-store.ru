@@ -1,5 +1,9 @@
 <?php
-$contact_telegram = psv3_contact_channels()['Telegram'];
+$contact_phone = '+79250404189';
+$contact_telegram = 'https://t.me/' . $contact_phone;
+$contact_max = 'https://max.ru/u/f9LHodD0cOJbdYFRJnINg9bi-nZNK5jaoRGHmt2DikMFZct5kLZUEm0ZkIA';
+$contact_whatsapp = 'https://wa.me/' . ltrim($contact_phone, '+');
+$contact_email = 'info@plugins-store.ru';
 $contact_hours = get_theme_mod('psv3_hours');
 ?>
 <article id="n-277-86" class="scene n-277-86" ><div id="n-277-87" class="layer n-277-87 section backdrop-layer ornament" ></div>
@@ -40,13 +44,22 @@ Plugins-store</h1>
 </div>
 </div>
 <div id="n-277-121" class="layer n-277-121 section" ><span id="n-277-122" class="layer n-277-122 text" >Контакты и реквизиты</span>
-<?php get_template_part('views/contact-form'); ?>
+<div id="n-277-123" class="layer n-277-123" ><span id="n-277-124" class="layer n-277-124 text" >Связаться со мной</span>
+<a id="n-277-125" class="layer n-277-125 text" href="<?php echo esc_url($contact_telegram); ?>">Telegram</a>
+<a id="n-277-126" class="layer n-277-126 text" href="<?php echo esc_url($contact_telegram); ?>"><?php echo esc_html($contact_phone); ?></a>
+<span class="layer text contact-messenger-label contact-max">MAX</span>
+<a class="layer text contact-messenger-link contact-max" href="<?php echo esc_url($contact_max); ?>">Написать в MAX</a>
+<span class="layer text contact-messenger-label contact-whatsapp">WhatsApp</span>
+<a class="layer text contact-messenger-link contact-whatsapp" href="<?php echo esc_url($contact_whatsapp); ?>"><?php echo esc_html($contact_phone); ?></a>
+<span id="n-277-127" class="layer n-277-127 text" >Почта</span>
+<a id="n-277-128" class="layer n-277-128 text" href="<?php echo esc_url('mailto:' . $contact_email); ?>"><?php echo esc_html($contact_email); ?></a>
+<?php if ($contact_hours) : ?>
+<span id="n-277-129" class="layer n-277-129 text">Время работы поддержки</span>
+<span id="n-277-130" class="layer n-277-130 text"><?php echo esc_html($contact_hours); ?></span>
+<?php endif; ?>
+</div>
 <div id="n-277-131" class="layer n-277-131" ><span id="n-277-132" class="layer n-277-132 text" >Оплата и документы</span>
 <span id="n-277-139" class="layer n-277-139 text">Реквизиты и документы предоставлю по запросу.</span>
-<?php if ($contact_hours) : ?>
-<span id="n-277-129" class="contact-support-label">Время работы поддержки</span>
-<span id="n-277-130" class="contact-support-hours"><?php echo esc_html($contact_hours); ?></span>
-<?php endif; ?>
 </div>
 </div>
 <footer id="n-277-140" class="layer n-277-140 section site-footer" ><div id="n-277-141" class="layer n-277-141" ><div id="n-277-142" class="layer n-277-142" ><a id="n-277-143" class="layer n-277-143 text" href="<?php echo esc_url(psv3_url('home')); ?>">plugins.store</a>

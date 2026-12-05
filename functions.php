@@ -18,7 +18,7 @@ add_action('after_setup_theme', static function () {
     add_theme_support('automatic-feed-links');
 });
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('psv3-layout', get_theme_file_uri('/assets/theme.css'), [], '1.0.16');
+    wp_enqueue_style('psv3-layout', get_theme_file_uri('/assets/theme.css'), [], '1.0.15');
     wp_enqueue_style('psv3-geometry', get_theme_file_uri('/assets/geometry.css'), ['psv3-layout'], '1.0.12');
     wp_enqueue_script('psv3-ui', get_theme_file_uri('/assets/theme.js'), [], '1.0.12', true);
 });
@@ -118,30 +118,6 @@ add_action('admin_post_nopriv_psv3_reset', static function () {
     retrieve_password(sanitize_email(psv3_post('email')));
     psv3_finish('home', 'reset-sent');
 });
-function psv3_contact_channels(): array {
-    $phone = '79250404189';
-    return [
-        'Telegram' => 'https://t.me/+' . $phone,
-        'MAX' => 'https://max.ru/u/f9LHodD0cOJbdYFRJnINg9bi-nZNK5jaoRGHmt2DikMFZct5kLZUEm0ZkIA',
-        'WhatsApp' => 'https://wa.me/' . $phone,
-        'Почта' => 'mailto:info@plugins-store.ru',
-    ];
-}
-
-add_shortcode('psv3_contact_form', static function (): string {
-    ob_start();
-    get_template_part('views/contact-form', null, [
-        'plugin_id' => is_singular('wp-plugins') ? get_queried_object_id() : 0,
-    ]);
-    return ob_get_clean();
-});
-
-function psv3_request_finish(string $status): never {
-    $source = wp_get_referer() ?: psv3_url('services');
-    wp_safe_redirect(add_query_arg('psv3_status', $status, $source), 303);
-    exit;
-}
-
 function psv3_request(): never {
     check_admin_referer('psv3_request');
     $contact = sanitize_text_field(psv3_post('contact'));
@@ -154,8 +130,11 @@ function psv3_request(): never {
     }
     $name = sanitize_text_field(psv3_post('name'));
     $website = esc_url_raw(psv3_post('website'));
-    if ($contact === '') {
-        psv3_request_finish('invalid');
+    if (!$contact || !$body) {
+        // The product form allows an empty comment.
+        if (!$contact) {
+            psv3_finish('services', 'invalid');
+        }
     }
     $attachments = [];
     $tmp_dir = '';
@@ -163,20 +142,20 @@ function psv3_request(): never {
         $file = $_FILES['attachment'];
         $mimes = ['doc' => 'application/msword', 'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'pdf' => 'application/pdf', 'txt' => 'text/plain'];
         if ($file['error'] !== UPLOAD_ERR_OK || $file['size'] > 5 * MB_IN_BYTES || !is_uploaded_file($file['tmp_name'])) {
-            psv3_request_finish('attachment-error');
+            psv3_finish('services', 'attachment-error');
         }
         $type = wp_check_filetype_and_ext($file['tmp_name'], $file['name'], $mimes);
         if (empty($type['ext']) || empty($type['type'])) {
-            psv3_request_finish('attachment-error');
+            psv3_finish('services', 'attachment-error');
         }
         $tmp_dir = trailingslashit(get_temp_dir()) . 'psv3-' . wp_generate_uuid4();
         if (!mkdir($tmp_dir, 0700)) {
-            psv3_request_finish('attachment-error');
+            psv3_finish('services', 'attachment-error');
         }
         $path = $tmp_dir . '/' . sanitize_file_name($file['name']);
         if (!move_uploaded_file($file['tmp_name'], $path)) {
             rmdir($tmp_dir);
-            psv3_request_finish('attachment-error');
+            psv3_finish('services', 'attachment-error');
         }
         $attachments[] = $path;
     }
@@ -190,7 +169,7 @@ function psv3_request(): never {
             rmdir($tmp_dir);
         }
     }
-    psv3_request_finish($sent ? 'sent' : 'mail-error');
+    psv3_finish('services', $sent ? 'sent' : 'mail-error');
 }
 add_action('admin_post_psv3_request', 'psv3_request');
 add_action('admin_post_nopriv_psv3_request', 'psv3_request');
