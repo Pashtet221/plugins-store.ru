@@ -43,7 +43,8 @@ foreach (get_posts([
 $requested = isset($_GET['filter']) && is_string($_GET['filter']) ? sanitize_text_field(wp_unslash($_GET['filter'])) : '';
 $selected = $categories[$requested] ?? '';
 $visible = $selected === '' ? $plugins : array_filter($plugins, static fn ($plugin) => in_array($selected, $plugin['categories'], true));
-$comparable = array_filter($visible, static fn ($plugin) => $plugin['summary'] !== '');
+$comparable = array_filter($plugins, static fn ($plugin) => $plugin['summary'] !== '');
+$show_comparison = count(array_intersect_key($comparable, $visible)) > 1;
 ?>
 <article class="scene n-268-86 plugin-catalog">
 <header id="n-268-88" class="layer n-268-88 section site-header" ><a id="n-268-89" class="layer n-268-89 text site-brand" href="<?php echo esc_url(psv3_url('home')); ?>"><?php get_template_part('views/site-logo'); ?></a>
@@ -68,35 +69,37 @@ $comparable = array_filter($visible, static fn ($plugin) => $plugin['summary'] !
         <h1>Каталог плагинов</h1>
         <p>Решения для WooCommerce и 1С-Битрикс. Выберите, что нужно доработать в вашем магазине.</p>
         <?php if ($plugins) : ?>
-            <a href="#catalog-plugins">Смотреть решения ↓</a>
-        <?php endif; ?>
-        <?php if (count($comparable) > 1) : ?>
-            <a href="#catalog-comparison">Сравнить ↓</a>
+            <div class="plugin-catalog-actions">
+                <a class="plugin-catalog-action-primary" href="#catalog-plugins">Смотреть решения ↓</a>
+                <?php if (count($comparable) > 1) : ?>
+                    <a class="plugin-catalog-action-secondary" href="#catalog-comparison" <?php if (!$show_comparison) : ?>hidden<?php endif; ?>>Сравнить ↓</a>
+                <?php endif; ?>
+            </div>
         <?php endif; ?>
     </header>
     <section id="catalog-plugins" aria-labelledby="catalog-title">
         <h2 id="catalog-title">Все решения</h2>
         <?php if ($categories) : ?>
-            <nav class="plugin-catalog-filters" aria-label="Категории плагинов">
-                <a href="<?php echo esc_url(psv3_url('plugins') . '#catalog-plugins'); ?>" <?php if ($selected === '') : ?>aria-current="true"<?php endif; ?>>Все</a>
+            <nav class="plugin-catalog-filters" data-catalog-filters aria-label="Категории плагинов">
+                <a data-catalog-filter="" href="<?php echo esc_url(psv3_url('plugins') . '#catalog-plugins'); ?>" <?php if ($selected === '') : ?>aria-current="true"<?php endif; ?>>Все</a>
                 <?php foreach ($categories as $category) : ?>
-                    <a href="<?php echo esc_url(add_query_arg('filter', rawurlencode($category), psv3_url('plugins')) . '#catalog-plugins'); ?>" <?php if ($selected === $category) : ?>aria-current="true"<?php endif; ?>><?php echo esc_html($category); ?></a>
+                    <a data-catalog-filter="<?php echo esc_attr($category); ?>" href="<?php echo esc_url(add_query_arg('filter', rawurlencode($category), psv3_url('plugins')) . '#catalog-plugins'); ?>" <?php if ($selected === $category) : ?>aria-current="true"<?php endif; ?>><?php echo esc_html($category); ?></a>
                 <?php endforeach; ?>
             </nav>
         <?php endif; ?>
         <?php if ($plugins) : ?>
-            <p class="plugin-catalog-count">Найдено: <?php echo esc_html((string) count($visible)); ?></p>
+            <p class="plugin-catalog-count" role="status">Найдено: <span data-catalog-count><?php echo esc_html((string) count($visible)); ?></span></p>
             <div class="plugin-catalog-grid">
-                <?php foreach ($visible as $plugin) : ?>
-                    <article class="plugin-catalog-card">
+                <?php foreach ($plugins as $key => $plugin) : ?>
+                    <article class="plugin-catalog-card" data-catalog-categories="<?php echo esc_attr(wp_json_encode($plugin['categories'])); ?>" <?php if (!isset($visible[$key])) : ?>hidden<?php endif; ?>>
                         <?php echo get_the_post_thumbnail($plugin['id'], 'medium_large', ['loading' => 'lazy']); ?>
-                        <div>
+                        <div class="plugin-catalog-card-body">
                             <?php if ($plugin['categories']) : ?>
                                 <p class="plugin-catalog-category"><?php echo esc_html(implode(' · ', $plugin['categories'])); ?></p>
                             <?php endif; ?>
                             <h3><a href="<?php echo esc_url($plugin['url']); ?>"><?php echo esc_html($plugin['title']); ?></a></h3>
                             <?php if ($plugin['summary'] !== '') : ?>
-                                <p><?php echo esc_html($plugin['summary']); ?></p>
+                                <p class="plugin-catalog-summary"><?php echo esc_html($plugin['summary']); ?></p>
                             <?php endif; ?>
                         </div>
                     </article>
@@ -107,13 +110,13 @@ $comparable = array_filter($visible, static fn ($plugin) => $plugin['summary'] !
         <?php endif; ?>
     </section>
     <?php if (count($comparable) > 1) : ?>
-        <section id="catalog-comparison" class="plugin-catalog-comparison" aria-labelledby="catalog-comparison-title">
+        <section id="catalog-comparison" class="plugin-catalog-comparison" <?php if (!$show_comparison) : ?>hidden<?php endif; ?> aria-labelledby="catalog-comparison-title">
             <h2 id="catalog-comparison-title">Какой плагин выбрать</h2>
             <table>
                 <thead><tr><th scope="col">Плагин</th><th scope="col">Что делает</th></tr></thead>
                 <tbody>
-                    <?php foreach ($comparable as $plugin) : ?>
-                        <tr>
+                    <?php foreach ($comparable as $key => $plugin) : ?>
+                        <tr data-catalog-categories="<?php echo esc_attr(wp_json_encode($plugin['categories'])); ?>" <?php if (!isset($visible[$key])) : ?>hidden<?php endif; ?>>
                             <th scope="row"><a href="<?php echo esc_url($plugin['url']); ?>"><?php echo esc_html($plugin['title']); ?></a></th>
                             <td><?php echo esc_html($plugin['summary']); ?></td>
                         </tr>

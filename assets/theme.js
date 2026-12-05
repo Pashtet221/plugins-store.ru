@@ -104,6 +104,50 @@
         }
     }
 
+    const catalogFilters = document.querySelector('[data-catalog-filters]');
+    if (catalogFilters) {
+        const catalog = catalogFilters.closest('.plugin-catalog');
+        const grid = catalog.querySelector('.plugin-catalog-grid');
+        const count = catalog.querySelector('[data-catalog-count]');
+        const comparison = catalog.querySelector('#catalog-comparison');
+        const compareLink = catalog.querySelector('.plugin-catalog-action-secondary');
+        const filterLinks = [...catalogFilters.querySelectorAll('[data-catalog-filter]')];
+        const entries = [...catalog.querySelectorAll('[data-catalog-categories]')].map((element) => ({
+            element,
+            categories: JSON.parse(element.dataset.catalogCategories),
+        }));
+
+        const updateCatalog = (category) => {
+            filterLinks.forEach((link) => {
+                if (link.dataset.catalogFilter === category) link.setAttribute('aria-current', 'true');
+                else link.removeAttribute('aria-current');
+            });
+            entries.forEach(({ element, categories }) => {
+                element.hidden = category !== '' && !categories.includes(category);
+            });
+            count.textContent = grid.querySelectorAll('.plugin-catalog-card:not([hidden])').length;
+            if (comparison) {
+                comparison.hidden = comparison.querySelectorAll('tbody tr:not([hidden])').length < 2;
+                compareLink.hidden = comparison.hidden;
+            }
+        };
+
+        catalogFilters.addEventListener('click', (event) => {
+            const link = event.target.closest('[data-catalog-filter]');
+            if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+            event.preventDefault();
+            if (link.getAttribute('aria-current') === 'true') return;
+            updateCatalog(link.dataset.catalogFilter);
+            history.pushState(null, '', link.href);
+        });
+        window.addEventListener('popstate', () => {
+            const category = new URLSearchParams(location.search).get('filter');
+            const selected = filterLinks.find((link) => link.dataset.catalogFilter === category);
+            updateCatalog(selected?.dataset.catalogFilter ?? '');
+        });
+    }
+
     const initialFilter = new URLSearchParams(location.search).get('filter');
     if (initialFilter) {
         [...document.querySelectorAll('button[data-filter]')]
