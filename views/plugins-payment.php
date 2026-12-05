@@ -82,11 +82,10 @@
 <span id="n-268-771" class="layer n-268-771 text" >Учёт брошенных корзин</span>
 </div>
 </div>
-<div id="n-268-772" class="layer n-268-772 section" ><div id="n-268-773" class="layer n-268-773 image-layer" ><img src="<?php echo esc_url(get_theme_file_uri('/assets/media/1df8bd777a6c4a8729dbba7fd9fefa45aeeddccb.jpeg')); ?>" alt="" style="object-fit:cover"></div>
-<span id="n-268-774" class="layer n-268-774 text" >Не нашли подходящий плагин?</span>
-<span id="n-268-775" class="layer n-268-775 text" >Расскажите, что нужно магазину. Подберём решение или обсудим разработку.</span>
-<a id="n-268-776" class="layer n-268-776" href="<?php echo esc_url(psv3_url('ozon-delivery')); ?>"><span id="n-268-777" class="layer n-268-777 text" >Описать задачу ↗</span>
-</a>
+<div id="n-268-772" class="layer n-268-772 section">
+<span id="n-268-774" class="layer n-268-774 text">Не нашли подходящий плагин?</span>
+<span id="n-268-775" class="layer n-268-775 text">Расскажите, что нужно магазину. Подберём решение или обсудим разработку.</span>
+<?php get_template_part('views/contact-form'); ?>
 </div>
 <footer id="n-268-778" class="layer n-268-778 section site-footer" ><div id="n-268-779" class="layer n-268-779" ><div id="n-268-780" class="layer n-268-780" ><a id="n-268-781" class="layer n-268-781 text" href="<?php echo esc_url(psv3_url('home')); ?>">plugins.store</a>
 <span id="n-268-782" class="layer n-268-782 text" >Плагины и разработка

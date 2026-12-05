@@ -18,7 +18,7 @@
 <div id="n-244-141" class="layer n-244-141 section" ><div id="n-244-142" class="layer n-244-142 image-layer" ><img src="<?php echo esc_url(get_theme_file_uri('/assets/media/c8df34b95dac56174534ad4d816bdce0ae03d43d.jpeg')); ?>" alt="" style="object-fit:cover"></div>
 <span id="n-244-143" class="layer n-244-143 text" >Плагин под ваш магазин</span>
 <span id="n-244-144" class="layer n-244-144 text" >Разработаем модуль или подключим интеграцию по API под ваши задачи.</span>
-<div id="n-244-145" class="layer n-244-145" ><span id="n-244-146" class="layer n-244-146 text" >Обсудить задачу ↗</span>
-</div>
+<a id="n-244-145" class="layer n-244-145" href="<?php echo esc_url(psv3_url('services') . '#n-270-156'); ?>"><span id="n-244-146" class="layer n-244-146 text" >Обсудить задачу ↗</span>
+</a>
 </div>
 </article>
